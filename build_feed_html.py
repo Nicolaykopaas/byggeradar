@@ -66,7 +66,7 @@ def bygg() -> str:
     doc = f"""<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Byggeradar, nye byggetillatelser i hele Norge</title>
+<title>Byggeradar, nye byggetillatelser i Bergen</title>
 <style>
   :root {{ --bla:#1d4ed8; --tekst:#0f172a; --grå:#64748b; --kant:#e2e8f0; --bg:#f1f5f9; --kort:#fff; }}
   * {{ box-sizing:border-box; margin:0; padding:0; }}
@@ -131,16 +131,16 @@ def bygg() -> str:
 <body>
   <header><div class="wrap">
     <h1>Byggeradar</h1>
-    <p>Nye byggetillatelser i hele Norge, samlet på ett sted. Velg faget ditt og hvor du
+    <p>Nye byggetillatelser i Bergen, samlet på ett sted. Velg faget ditt og hvor du
        jobber, så ser du med én gang om det er relevant arbeid. Hvert kort lenker rett til
-       saken hos kommunen. Oppdateres daglig fra kommunenes saksinnsyn.</p>
+       saken hos kommunen. Oppdateres daglig fra kommunens saksinnsyn.</p>
   </div></header>
 
   <div class="filter"><div class="wrap"><div class="row">
     <div class="felt"><label for="fag">Jeg jobber med</label>
       <select id="fag"><option value="">Alle fag</option>{"".join(f'<option>{f}</option>' for f in fag)}</select></div>
     <div class="felt"><label for="fylke">Fylke</label>
-      <select id="fylke"><option value="">Hele Norge</option>{"".join(f'<option>{f}</option>' for f in fylker)}</select></div>
+      <select id="fylke"><option value="">Alle fylker</option>{"".join(f'<option>{f}</option>' for f in fylker)}</select></div>
     <div class="felt"><label for="kommune">Kommune</label>
       <select id="kommune"><option value="">Alle kommuner</option></select></div>
     <div class="felt"><label for="postnr">Postnr</label>
@@ -166,7 +166,7 @@ def bygg() -> str:
       <a id="paameld" class="knapp" href="mailto:{kontakt}?subject=Byggeradar%20varsel">Meld meg på varsel</a>
     </div>
   </main>
-  <footer>Byggeradar · data fra norske kommuners saksinnsyn + Brreg · generert {date.today().isoformat()} · ingen personopplysninger</footer>
+  <footer>Byggeradar · data fra Bergen kommunes saksinnsyn + Brreg · generert {date.today().isoformat()} · ingen personopplysninger</footer>
 
 <script>
 const DATA = {_json_for_html(data)};
@@ -239,7 +239,7 @@ function tegn() {{
   $("teller").textContent = treff.length + " treff";
   const tom = $("tom");
   const komNavn = kommune ? (KOMMUNER.find(k => k.nr === kommune) || {{}}).navn : "";
-  const sted = komNavn || fylke || "hele Norge";
+  const sted = komNavn || fylke || "Bergen";
   if (treff.length === 0) {{
     tom.style.display = "block";
     tom.innerHTML = "Ingen relevante prosjekter" + (fag ? ` for <b>${{esc(fag)}}</b>` : "") +

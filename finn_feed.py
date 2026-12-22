@@ -15,7 +15,7 @@ from radar import bygg_radar, ukesammendrag
 
 st.set_page_config(page_title="Byggeradar", layout="wide")
 st.title("Byggeradar")
-st.caption("Vi leser hver nye byggetillatelse i hele Norge så du slipper. Her er de som er verdt tiden din.")
+st.caption("Vi leser hver nye byggetillatelse i Bergen så du slipper. Her er de som er verdt tiden din.")
 
 ensure_matches()
 _alle = bygg_feed_rader()
@@ -33,10 +33,10 @@ kommune_trip = sorted({(r["fylke"], r["kommunenavn"], r["kommunenummer"])
 with st.sidebar:
     st.header("Din radar")
     fag = st.multiselect("Ditt fag", alle_fag)
-    valgt_fylke = st.selectbox("Fylke", ["Hele Norge"] + alle_fylker)
+    valgt_fylke = st.selectbox("Fylke", ["Alle fylker"] + alle_fylker)
     # Kommune-listen kaskaderer på valgt fylke
     kommuner = [(navn, nr) for (fyl, navn, nr) in kommune_trip
-                if valgt_fylke == "Hele Norge" or fyl == valgt_fylke]
+                if valgt_fylke == "Alle fylker" or fyl == valgt_fylke]
     kommune_navn = st.selectbox("Kommune", ["Alle kommuner"] + [navn for navn, _ in kommuner])
     omrade = st.selectbox("Område (postnr)", ["Alle postnr"] + alle_postnr)
     min_mulighet = st.slider("Minimum mulighet", 0, 100, 40)
@@ -45,7 +45,7 @@ with st.sidebar:
     kun_ledig = st.checkbox("Kun trolig ledige (privat søker)", value=False)
     st.caption("«Mulighet» = ferskt + stort + treffer ditt fag.")
 
-fylke = None if valgt_fylke == "Hele Norge" else valgt_fylke
+fylke = None if valgt_fylke == "Alle fylker" else valgt_fylke
 knr_map = {navn: nr for navn, nr in kommuner}
 kommunenummer = knr_map.get(kommune_navn)  # None ved "Alle kommuner"
 prefiks = "" if omrade == "Alle postnr" else omrade

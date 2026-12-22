@@ -68,8 +68,8 @@ def bygg_radar(fag: list[str] = None, omrade_prefiks: str = "",
                kommunenummer: str = None, fylke: str = None) -> list[dict]:
     """Kuraterte, filtrerte prosjekter sortert på mulighetsscore (høyest først).
 
-    Geografi: `kommunenummer` og `fylke` filtrerer landsdekkende data ned til én
-    kommune eller ett fylke (None = hele Norge). `omrade_prefiks` filtrerer videre
+    Geografi: `kommunenummer` og `fylke` filtrerer dataene ned til én
+    kommune eller ett fylke (None = alle). `omrade_prefiks` filtrerer videre
     på postnummer innen valget.
     """
     rader = []
