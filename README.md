@@ -1,6 +1,6 @@
 # Byggeradar
 
-Landsdekkende oversikt over nye byggetillatelser, sortert etter hvilke prosjekter som faktisk er verdt tiden til en håndverker. Kommunene publiserer alt, men i en form ingen orker å lese. Byggeradar leser det for deg og løfter fram de få sakene som treffer faget ditt.
+Oversikt over nye byggetillatelser i Bergen, sortert etter hvilke prosjekter som faktisk er verdt tiden til en håndverker. Kommunene publiserer alt, men i en form ingen orker å lese. Byggeradar leser det for deg og løfter fram de få sakene som treffer faget ditt.
 
 ![Byggeradar med eksempeldata](screenshots/byggeradar.png)
 
@@ -10,7 +10,7 @@ Landsdekkende oversikt over nye byggetillatelser, sortert etter hvilke prosjekte
 
 | | |
 |---|---|
-| Dekning | Hele Norge. Én kildeadapter per kommune, pilot mot Bergen |
+| Dekning | Bergen. Én kildeadapter per kommune |
 | Mulighetsscore | 0 til 100, vektet på fagtreff, prosjektstørrelse og ferskhet |
 | Tester | 12, alle grønne |
 | Kodebase | ca. 3 300 linjer Python |
